@@ -1,0 +1,23 @@
+# DVC pipeline aşamalarını tanımlar.
+# Bu pipeline iki adımdan oluşur:
+# 1) download : Kaggle veri setini indirip tek bir ham veri dosyasına dönüştürür.
+# 2) train    : Ham veriyi kullanarak modeli eğitir ve metrikleri üretir.
+
+stages:
+  download:
+    cmd: python app/src/download_data.py
+    deps:
+      - app/src/download_data.py
+      - params.yaml
+    outs:
+      - data/raw/kaggle_raw.csv
+
+  train:
+    cmd: python app/src/train.py
+    deps:
+      - app/src/train.py
+      - data/raw/kaggle_raw.csv
+      - params.yaml
+    outs:
+      - models/model.pkl
+      - metrics.json

@@ -1,0 +1,29 @@
+# Bu dosya, model eğitiminde kullanılacak temel ayarları ve
+# Kaggle veri seti yapılandırmalarını içerir. Pipeline'ın veri kaynağı,
+# hedef değişkeni ve eğitim hiperparametreleri burada tanımlanır.
+
+# Kaggle veri seti ayarları
+# - `dataset`: Kaggle üzerindeki veri seti adresini (owner/dataset-slug) belirtir.
+# - `file`: İndirilecek dosyanın adı.
+#
+# Bu örnekte Wine Quality veri seti kullanılmıştır:
+#   https://www.kaggle.com/datasets/rajyellow46/wine-quality
+#   Dosya: winequality-red.csv
+
+kaggle:
+  dataset: "rajyellow46/wine-quality"
+  file: "winequality-red.csv"
+
+# Eğitim ayarları
+# - `test_size`: Eğitim/test oranı
+# - `random_state`: Çalışmanın tekrar üretilebilir olması için sabit tohum
+# - `n_estimators`: RandomForest'ta ağaç sayısı
+# - `max_depth`: Ağaçların maksimum derinliği
+# - `target_column`: Tahmin edilmek istenen kolon adı
+
+train:
+  test_size: 0.25           # Veri setinin %25'i test için ayrılır
+  random_state: 17          # Sabit tohum değeri
+  n_estimators: 120         # Ağaç sayısı (biraz artırıldı)
+  max_depth: 7              # Daha derin bir model
+  target_column: "quality"  # Wine Quality veri setindeki hedef değişken
