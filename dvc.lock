@@ -5,38 +5,38 @@ stages:
     deps:
     - path: app/src/download_data.py
       hash: md5
-      md5: f285b74b8eb402d383dd6e970185bdf6
-      size: 6324
+      md5: 964c86604c0c2145fd84ca16eef3d428
+      size: 6160
     - path: params.yaml
       hash: md5
-      md5: bb5b4ed18220141afc4fab358d1ea280
-      size: 1229
+      md5: 807b7f21bcb90157dd4b068df11ee6d5
+      size: 720
     outs:
     - path: data/raw/kaggle_raw.csv
       hash: md5
-      md5: f2906818eda8fcfc8f8416557ab1e6df
-      size: 23873
+      md5: 6a883fd98624e18c0b7ce251f4fab4fb
+      size: 100951
   train:
     cmd: python app/src/train.py
     deps:
     - path: app/src/train.py
       hash: md5
-      md5: 4ad697ab33c4760bd56d867763622376
-      size: 4959
+      md5: a49cd3bbbe4c372ca314c8925d63b590
+      size: 4006
     - path: data/raw/kaggle_raw.csv
       hash: md5
-      md5: f2906818eda8fcfc8f8416557ab1e6df
-      size: 23873
+      md5: 6a883fd98624e18c0b7ce251f4fab4fb
+      size: 100951
     - path: params.yaml
       hash: md5
-      md5: bb5b4ed18220141afc4fab358d1ea280
-      size: 1229
+      md5: 807b7f21bcb90157dd4b068df11ee6d5
+      size: 720
     outs:
     - path: metrics.json
       hash: md5
-      md5: 83885cb902451ed28b76cd7a41c876c1
-      size: 65
+      md5: 5b9ae1dadc9ceed2ab7caac89facc983
+      size: 74
     - path: models/model.pkl
       hash: md5
-      md5: 8799bf9c10065590aad5a2c0a666ff95
-      size: 424489
+      md5: 6f76d8df1d64f5a38d3d88bc18ed7196
+      size: 1270049

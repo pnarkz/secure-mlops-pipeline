@@ -83,15 +83,18 @@ def main() -> None:
     model.fit(X_train, y_train)
     print("Model eğitimi tamamlandı.")
 
-    # Tahmin ve değerlendirme
+    from math import sqrt
+
+    # Test tahminleri
     y_pred = model.predict(X_test)
 
-    rmse = mean_squared_error(y_test, y_pred, squared=False)
+    # RMSE ve R2 hesapla
+    rmse = sqrt(mean_squared_error(y_test, y_pred))
     r2 = r2_score(y_test, y_pred)
 
     metrics = {
         "rmse": rmse,
-        "r2_score": r2,
+        "r2_score": r2
     }
 
     print(f"Test RMSE: {rmse:.4f}")

@@ -1,7 +1,7 @@
-# DVC pipeline aşamalarını tanımlar.
-# Bu pipeline iki adımdan oluşur:
-# 1) download : Kaggle veri setini indirip tek bir ham veri dosyasına dönüştürür.
-# 2) train    : Ham veriyi kullanarak modeli eğitir ve metrikleri üretir.
+# Bu dosya, DVC pipeline aşamalarını tanımlar.
+# "download" aşaması Kaggle'dan veri setini indirir.
+# "train" aşaması bu veriyi kullanarak modeli eğitir ve metrikleri hesaplar.
+# `dvc repro` komutu, bu iki aşamayı bağımlılık sırasına göre otomatik çalıştırır.
 
 stages:
   download:

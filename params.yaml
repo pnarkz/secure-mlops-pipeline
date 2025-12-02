@@ -11,19 +11,12 @@
 #   Dosya: winequality-red.csv
 
 kaggle:
-  dataset: "rajyellow46/wine-quality"
+  dataset: "uciml/red-wine-quality-cortez-et-al-2009"
   file: "winequality-red.csv"
 
-# Eğitim ayarları
-# - `test_size`: Eğitim/test oranı
-# - `random_state`: Çalışmanın tekrar üretilebilir olması için sabit tohum
-# - `n_estimators`: RandomForest'ta ağaç sayısı
-# - `max_depth`: Ağaçların maksimum derinliği
-# - `target_column`: Tahmin edilmek istenen kolon adı
-
 train:
-  test_size: 0.25           # Veri setinin %25'i test için ayrılır
-  random_state: 17          # Sabit tohum değeri
-  n_estimators: 120         # Ağaç sayısı (biraz artırıldı)
-  max_depth: 7              # Daha derin bir model
-  target_column: "quality"  # Wine Quality veri setindeki hedef değişken
+  test_size: 0.25
+  random_state: 17
+  n_estimators: 120
+  max_depth: 7
+  target_column: "quality"
